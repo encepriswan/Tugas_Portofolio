@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --bg: linear-gradient(15deg, #3dadb5,hsl(0, 0%, 98%));
+  --text: #0f0f12;
+  --glass: rgba(255,255,255,0.25);
+
+  --gradient-primary: linear-gradient(135deg, #b07aff, #7a5fff, #00bfff);
+  --accent: #7d5bff;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0c15;
+  --text: #f5f5f5;
+  --glass: rgba(255,255,255,0.08);
+
+  --gradient-primary: linear-gradient(135deg, #a884ff, #553dcc, #009dff);
+  --accent: #9a78ff;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ==========================================
+   PARTICLE BACKGROUND
+========================================== */
+#particle-bg {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  background: radial-gradient(circle at top, #caaaff40, transparent 60%);
+}
+
+/* NAVBAR */
+.navbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 40px;
+  position: fixed;
+  width:95%;
+  top:0;
+  z-index:1000;
+  backdrop-filter: blur(14px);
+  background: var(--glass);
+  border-bottom:1px solid rgba(255,255,255,0.15);
+}
+
+.logo { display:flex; align-items:center; gap:12px; }
+.logo img { width:36px; }
+
+nav a {
+  margin:0 15px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+  transition:0.2s;
+}
+
+nav a.active,
+nav a:hover {
+  color: var(--accent);
+}
+
+#themeToggle { margin-left:20px; cursor:pointer; }
+
+/* CONTACT HERO */
+.contact-hero {
+  margin-top:120px;
+  text-align:center;
+  padding:60px 20px;
+}
+
+.hero-inner {
+  display:inline-block;
+  padding:30px 40px;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  border:1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.contact-hero h1 {
+  font-size:42px;
+  font-weight:700;
+}
+
+.contact-hero p {
+  font-size:17px;
+  margin-top:5px;
+}
+
+/* CONTACT CONTENT */
+.contact-container {
+  display:flex;
+  gap:40px;
+  max-width:1150px;
+  margin:40px auto 80px;
+  padding:0 20px;
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  padding:35px;
+  border-radius: 20px;
+  border:1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+  flex:1;
+}
+
+/* FORM */
+.input-group { margin-bottom:18px; }
+.input-group label { font-weight:600; }
+.input-group input,
+.input-group textarea {
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  background: rgba(255,255,255,0.6);
+  font-size:15px;
+}
+
+.btn-send {
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  background: var(--accent);
+  color:white;
+  cursor:pointer;
+  transition:0.25s;
+}
+
+.btn-send:hover {
+  transform:translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* CONTACT INFO */
+.info-box { margin-bottom:25px; }
+.info-box h3 { margin-bottom:5px; }
+
+.social a {
+  display:block;
+  margin:8px 0;
+  text-decoration:none;
+  color:var(--accent);
+  font-weight:600;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+  .contact-container {
+    flex-direction:column;
+  }
+}

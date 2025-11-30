@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* ==========================================
+   WARNA TEMA (Mode Light / Dark)
+========================================== */
+:root {
+  --bg: linear-gradient(15deg, #3dadb5,hsl(0, 0%, 98%));
+  --text: #0f0f12;
+  --glass: rgba(255,255,255,0.25);
+
+  --gradient-primary: linear-gradient(135deg, #b07aff, #7a5fff, #00bfff);
+  --accent: #7d5bff;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0c15;
+  --text: #f5f5f5;
+  --glass: rgba(255,255,255,0.08);
+
+  --gradient-primary: linear-gradient(135deg, #a884ff, #553dcc, #009dff);
+  --accent: #9a78ff;
+}
+
+/* ==========================================
+   GLOBAL
+========================================== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ==========================================
+   LOADER – POJOK KIRI
+========================================== */
+#loader {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 999999;
+  padding: 3px 5px;
+  border-radius: 6px;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 12px rgba(0,0,0,0.2);
+  animation: slideIn 0.6s ease forwards;
+}
+
+@keyframes slideIn {
+  0% { transform: translateY(-15px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+#loader img {
+  width: 30px;
+  opacity: 0.9;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.88); opacity: 0.7; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(0.88); opacity: 0.7; }
+}
+
+#loader.fade-out {
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+
+/* ==========================================
+   PARTICLE BACKGROUND
+========================================== */
+#particle-bg {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  background: radial-gradient(circle at top, #caaaff40, transparent 60%);
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+.navbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 40px;
+  position: fixed;
+  width:95%;
+  top:0;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+  background: var(--glass);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:22px;
+  font-weight:600;
+}
+
+.logo img { width:38px; }
+
+nav a {
+  margin:0 15px;
+  color:var(--text);
+  text-decoration:none;
+  font-weight:500;
+  transition:0.2s;
+}
+
+nav a:hover {
+  color:var(--accent);
+  transform: translateY(-2px);
+}
+
+#themeToggle {
+  cursor:pointer;
+  font-size:22px;
+  margin-left:20px;
+}
+
+/* ==========================================
+   HERO SECTION (PERBAIKAN UTAMA)
+========================================== */
+.hero {
+  margin-top:150px;
+  padding:60px 80px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:80vh;
+  gap: 60px;
+  position: relative;
+}
+
+/* BACK OVERLAY diperhalus agar nama tidak ketutup */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      120deg,
+      rgba(0,0,0,0.18),
+      rgba(0,0,0,0.05)
+  );
+  z-index: -1;
+}
+
+/* CARD GLASS UNTUK TEKS AGAR SUPER JELAS */
+.hero-content {
+  max-width: 50%;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(14px);
+  border-radius: 22px;
+  padding: 35px 40px;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 20px 35px rgba(0,0,0,0.15);
+}
+
+/* TEKS LEBIH TERANG + SHADOW */
+.hero-content h1 {
+  font-size:48px;
+  font-weight:700;
+  line-height: 1.25;
+  text-shadow: 0px 4px 14px rgba(0,0,0,0.55);
+}
+
+.hero-content p {
+  margin-top: 12px;
+  font-size: 18px;
+  text-shadow: 0px 3px 10px rgba(0,0,0,0.4);
+}
+
+/* GRADIENT NAMA LEBIH KUAT */
+.gradient-text {
+  background: linear-gradient(45deg, #ff6b6b, #5f27cd);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* BUTTON */
+.btn {
+  background: var(--accent);
+  color:white;
+  padding:12px 28px;
+  border-radius:10px;
+  display:inline-block;
+  margin-top:25px;
+  text-decoration:none;
+  transition:0.25s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(100, 80, 255, 0.3);
+}
+
+/* FOTO HERO DIPERKECIL + FLOAT */
+.hero-image {
+  width:300px;
+  margin-bottom: 40px;
+  border-radius: 20px;
+  box-shadow: 0 18px 35px rgba(0,0,0,0.22);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  50% {transform: translateY(-18px);}
+  100% {transform: translateY(0);}
+}
+
+/* ==========================================
+   SKILLS GRID
+========================================== */
+.skills {
+  text-align:center;
+  padding:70px 20px;
+}
+
+.skill-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap:22px;
+  max-width:750px;
+  margin:auto;
+}
+
+.skill-box {
+  padding:22px;
+  border-radius:15px;
+  font-weight:600;
+  backdrop-filter: blur(10px);
+  background: var(--glass);
+  color: var(--text);
+  transition:0.25s;
+}
+
+.skill-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+@media(max-width:900px) {
+  .hero {
+    flex-direction:column;
+    padding:30px 20px;
+    text-align:center;
+  }
+
+  .hero-content {
+    max-width: 95%;
+  }
+
+  .hero-image { 
+    margin-top:35px; 
+    width:230px; 
+  }
+
+  .hero-content h1 {
+    font-size:36px;
+  }
+}

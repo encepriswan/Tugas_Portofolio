@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --bg: linear-gradient(15deg, #3dadb5,hsl(0, 0%, 98%));
+  --text: #0f0f12;
+  --glass: rgba(255,255,255,0.25);
+
+  --gradient-primary: linear-gradient(135deg, #b07aff, #7a5fff, #00bfff);
+  --accent: #7d5bff;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0c15;
+  --text: #f5f5f5;
+  --glass: rgba(255,255,255,0.08);
+
+  --gradient-primary: linear-gradient(135deg, #a884ff, #553dcc, #009dff);
+  --accent: #9a78ff;
+}
+
+body {
+  margin:0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ==========================================
+   PARTICLE BACKGROUND
+========================================== */
+#particle-bg {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  background: radial-gradient(circle at top, #caaaff40, transparent 60%);
+}
+
+/* NAVBAR (SAMA HOME) */
+.navbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 40px;
+  position: fixed;
+  width:95%;
+  top:0;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+  background: var(--glass);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:22px;
+  font-weight:600;
+}
+
+.logo img { width:38px; }
+
+nav a {
+  margin:0 15px;
+  color:var(--text);
+  text-decoration:none;
+  font-weight:500;
+  transition:0.2s;
+}
+
+nav a:hover {
+  color:var(--accent);
+  transform: translateY(-2px);
+}
+
+#themeToggle {
+  cursor:pointer;
+  font-size:22px;
+  margin-left:20px;
+}
+
+/* HERO */
+.about-hero {
+  margin-top:140px;
+  padding:50px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+}
+
+.about-hero-content h1 {
+  font-size:48px;
+  margin-bottom:10px;
+}
+
+.gradient-text {
+  background: linear-gradient(45deg, #ff6b6b, #5f27cd);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-hero-img {
+  width:330px;
+  border-radius:22px;
+  box-shadow:0 18px 35px rgba(0,0,0,0.2);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-15px); }
+}
+
+/* PROFILE CARD */
+.profile-section {
+  display:flex;
+  justify-content:center;
+  margin-top:40px;
+}
+
+.profile-card {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  padding:40px;
+  max-width:500px;
+  border-radius:22px;
+  text-align:center;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow:0 22px 45px rgba(0,0,0,0.15);
+}
+
+.profile-photo {
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:18px;
+}
+
+.profile-role {
+  opacity: 0.8;
+  font-size:16px;
+}
+
+/* VISI MISI */
+.vision-mission {
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  margin-top:60px;
+  padding:0 20px;
+}
+
+.vm-card {
+  flex:1;
+  padding:30px;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border-radius:20px;
+  box-shadow:0 16px 36px rgba(0,0,0,0.12);
+}
+
+.vm-card h3 {
+  margin-bottom:14px;
+}
+
+/* TIMELINE */
+.timeline-section {
+  margin-top:70px;
+  padding:20px;
+  text-align:center;
+}
+
+.timeline {
+  max-width:700px;
+  margin:auto;
+  border-left:2px solid var(--accent);
+  margin-top:40px;
+  padding-left:35px;
+}
+
+.timeline-item {
+  margin-bottom:45px;
+  position:relative;
+}
+
+.timeline-dot {
+  width:16px;
+  height:16px;
+  background: var(--accent);
+  border-radius:50%;
+  position:absolute;
+  left:-42px;
+  top:6px;
+}
+
+.timeline-content {
+  background: var(--glass);
+  padding:20px;
+  border-radius:16px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 14px 32px rgba(0,0,0,0.15);
+}
+
+/* SKILLS */
+.skills-about {
+  margin-top:60px;
+  padding:20px;
+  text-align:center;
+}
+
+.skill-list {
+  margin-top:25px;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap:15px;
+  max-width:700px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.skill-box {
+  padding:16px;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border-radius:14px;
+  font-weight:600;
+  transition:0.25s;
+}
+
+.skill-box:hover {
+  transform:translateY(-6px);
+  box-shadow:0 14px 26px rgba(0,0,0,0.15);
+}
+
+
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about-hero { flex-direction:column; text-align:center; }
+  .about-hero-img { width:220px; }
+  .vision-mission { flex-direction:column; }
+}
